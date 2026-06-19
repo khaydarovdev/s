@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ScholarQuest editorial palette — deep ink, warm parchment, antique gold */
+    --background: 40 30% 96%;          /* warm parchment */
+    --foreground: 220 35% 9%;          /* ink */
+
+    --card: 40 35% 98%;
+    --card-foreground: 220 35% 9%;
+
+    --popover: 40 35% 98%;
+    --popover-foreground: 220 35% 9%;
+
+    --primary: 220 45% 12%;            /* deep ink navy */
+    --primary-foreground: 40 35% 96%;
+
+    --secondary: 40 25% 92%;
+    --secondary-foreground: 220 35% 9%;
+
+    --muted: 40 20% 90%;
+    --muted-foreground: 220 12% 28%;
+
+    --accent: 38 60% 50%;              /* antique gold */
+    --accent-foreground: 220 45% 12%;
+
+    --destructive: 5 65% 48%;
+    --destructive-foreground: 40 35% 96%;
+
+    --success: 145 45% 32%;
+    --success-foreground: 40 35% 96%;
+
+    --warning: 32 80% 50%;
+    --warning-foreground: 220 45% 12%;
+
+    --info: 210 60% 38%;
+    --info-foreground: 40 35% 96%;
+
+    --border: 220 15% 85%;
+    --input: 220 15% 85%;
+    --ring: 38 60% 50%;
+
+    --radius: 0.25rem;
+
+    --gold: 38 60% 50%;
+    --gold-deep: 35 70% 38%;
+    --ink-soft: 220 25% 22%;
+    --parchment-deep: 40 25% 90%;
+    --color-ink: #111a2c;          /* This MUST be the dark color */
+    --color-parchment: #f8f6f2;
+
+    --shadow-editorial: 0 1px 2px hsl(220 45% 12% / 0.06), 0 8px 24px -8px hsl(220 45% 12% / 0.12);
+    --shadow-deep: 0 4px 12px hsl(220 45% 12% / 0.08), 0 24px 48px -12px hsl(220 45% 12% / 0.25);
+    --gradient-ink: linear-gradient(135deg, hsl(220 45% 12%) 0%, hsl(220 35% 18%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 60% 50%) 0%, hsl(35 70% 38%) 100%);
+
+    --sidebar-background: 220 45% 12%;
+    --sidebar-foreground: 40 25% 85%;
+    --sidebar-primary: 38 60% 50%;
+    --sidebar-primary-foreground: 220 45% 12%;
+    --sidebar-accent: 220 35% 18%;
+    --sidebar-accent-foreground: 40 30% 96%;
+    --sidebar-border: 220 30% 20%;
+    --sidebar-ring: 38 60% 50%;
+  }
+
+  .dark {
+    --background: 220 40% 7%;
+    --foreground: 40 25% 92%;
+    --card: 220 35% 10%;
+    --card-foreground: 40 25% 92%;
+    --popover: 220 35% 10%;
+    --popover-foreground: 40 25% 92%;
+    --primary: 38 60% 55%;
+    --primary-foreground: 220 45% 8%;
+    --secondary: 220 25% 16%;
+    --secondary-foreground: 40 25% 92%;
+    --muted: 220 25% 14%;
+    --muted-foreground: 40 10% 60%;
+    --accent: 38 60% 55%;
+    --accent-foreground: 220 45% 8%;
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 38 60% 55%;
+  }
+}
+.bg-ink {
+  background-color: var(--color-ink);
+  color: var(--color-parchment);
+}
+
+/* Ensure headings and inputs inside dark areas also inherit this */
+.bg-ink h1, .bg-ink h2, .bg-ink h3, .bg-ink p, .bg-ink button {
+  color: inherit;
+}
+/* Global Footer Style Adjustments */
+footer.border-t {
+  background-color: hsl(var(--parchment)) !important;
+  color: hsl(var(--ink)) !important;
+  margin-top: 1rem !important; /* mt-4 equivalent */
+}
+
+/* Reduces internal vertical padding */
+footer.border-t .container {
+  padding-top: 2rem !important; /* py-8 equivalent */
+  padding-bottom: 2rem !important;
+}
+
+/* Adjusts secondary text color to be dark on the light background */
+footer.border-t .text-parchment\/80 {
+  color: hsl(var(--ink) / 0.8) !important;
+}
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem; /* Optional: adds mobile breathing room */
+  padding-right: 1rem;
+}
+
+
+@layer base {
+  * { @apply border-border; }
+  html { background-color: hsl(var(--background)); }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .font-serif { font-family: 'Fraunces', Georgia, serif; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .bg-ink { background-color: hsl(var(--ink)); }
+  .text-ink { color: hsl(var(--ink)); }
+  .text-gold { color: hsl(var(--gold)); }
+  .bg-gold { background-color: hsl(var(--gold)); }
+  .border-gold { border-color: hsl(var(--gold)); }
+  .bg-parchment { background-color: hsl(var(--parchment)); }
+  .bg-parchment-deep { background-color: hsl(var(--parchment-deep)); }
+  .shadow-editorial { box-shadow: var(--shadow-editorial); }
+  .shadow-deep { box-shadow: var(--shadow-deep); }
+  .gradient-ink { background-image: var(--gradient-ink); }
+  .gradient-gold { background-image: var(--gradient-gold); }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .rule {
+    background-image: linear-gradient(to right, hsl(var(--border)) 50%, transparent 50%);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+  }
+
+  .eyebrow {
+    @apply uppercase tracking-[0.2em] text-xs font-medium;
+  }
+}
